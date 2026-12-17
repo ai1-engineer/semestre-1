@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة السنة الأولى إعلام آلي وذكاء اصطناعي - جامعة عمار ثليجي</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #0284c7, #1e3a8a);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 3px solid #38bdf8;
+        }
+        header h1 {
+            font-size: 28px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 16px;
+            color: #e0f2fe;
+        }
+        .badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        h2.section-title {
+            color: #38bdf8;
+            border-right: 4px solid #38bdf8;
+            padding-right: 12px;
+            margin: 30px 0 20px;
+            font-size: 22px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+        .card h3 {
+            color: #f8fafc;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+        .card p.subtitle {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .links a {
+            text-decoration: none;
+            background-color: #0f172a;
+            color: #38bdf8;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            border: 1px solid #334155;
+            transition: background 0.2s;
+            text-align: center;
+        }
+        .links a:hover {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .tool-card {
+            background-color: #1e293b;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            text-align: center;
+        }
+        .tool-card a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .tool-card span {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background-color: #0b1120;
+            color: #64748b;
+            font-size: 14px;
+            border-top: 1px solid #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>منصة السنة الأولى إعلام آلي وذكاء اصطناعي</h1>
+    <p>كل ما تحتاجه من دروس، سلاسل تمارين، امتحانات، وأدوات ذكاء اصطناعي</p>
+    <div class="badge">جامعة عمار ثليجي - الأغواط (UATL)</div>
+</header>
+
+<div class="container">
+
+    <!-- قسم المواد -->
+    <h2 class="section-title">📚 مواد السداسي الأول (S1)</h2>
+    <div class="grid">
+
+        <div class="card">
+            <h3>خوارزميات</h3>
+            <p class="subtitle">Algorithmique & Structure de données</p>
+            <div class="links">
+                <a href="#">📄 الدروس (Cours)</a>
+                <a href="#">📝 سلاسل TD / TP مع الحل</a>
+                <a href="#">📋 امتحانات سابقة</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>جبر</h3>
+            <p class="subtitle">Algèbre 1</p>
+            <div class="links">
+                <a href="#">📄 الدروس (Cours)</a>
+                <a href="#">📝 سلاسل TD مع الحل</a>
+                <a href="#">📋 امتحانات سابقة</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>تحليل رياضي</h3>
+            <p class="subtitle">Analyse 1</p>
+            <div class="links">
+                <a href="#">📄 الدروس (Cours)</a>
+                <a href="#">📝 سلاسل TD مع الحل</a>
+                <a href="#">📋 امتحانات سابقة</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>بنية الآلة</h3>
+            <p class="subtitle">Structure Machine 1</p>
+            <div class="links">
+                <a href="#">📄 الدروس (Cours)</a>
+                <a href="#">📝 سلاسل TD مع الحل</a>
+                <a href="#">📋 امتحانات سابقة</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>إحصاء</h3>
+            <p class="subtitle">Statistiques / Probabilités</p>
+            <div class="links">
+                <a href="#">📄 الدروس (Cours)</a>
+                <a href="#">📝 سلاسل TD مع الحل</a>
+                <a href="#">📋 امتحانات سابقة</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>مقدمة في أنظمة التشغيل</h3>
+            <p class="subtitle">Introduction to OS</p>
+            <div class="links">
+                <a href="#">📄 الدروس (Cours)</a>
+                <a href="#">💻 تطبيقات (TP)</a>
+                <a href="#">📋 امتحانات سابقة</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>التفكير البشري والذكاء الاصطناعي</h3>
+            <p class="subtitle">Human & AI Reasoning</p>
+            <div class="links">
+                <a href="#">📄 الدروس (Cours)</a>
+                <a href="#">📝 ملخصات ومراجع</a>
+                <a href="#">📋 امتحانات سابقة</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>تاريخ الجزائر</h3>
+            <p class="subtitle">Histoire de l'Algérie</p>
+            <div class="links">
+                <a href="#">📄 الدروس والملخصات</a>
+                <a href="#">📋 امتحانات سابقة</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- قسم أدوات الذكاء الاصطناعي -->
+    <h2 class="section-title">🤖 أدوات ذكاء اصطناعي تساعدك في الدراسة</h2>
+    <div class="tools-grid">
+        <div class="tool-card">
+            <a href="https://gemini.google.com" target="_blank">Gemini</a>
+            <span>لشرح الدروس وحل التمارين</span>
+        </div>
+        <div class="tool-card">
+            <a href="https://notebooklm.google.com" target="_blank">NotebookLM</a>
+            <span>لتلخيص ملفات الـ PDF والدروس</span>
+        </div>
+        <div class="tool-card">
+            <a href="https://www.perplexity.ai" target="_blank">Perplexity AI</a>
+            <span>للبحث العلمي السريع بالمصادر</span>
+        </div>
+        <div class="tool-card">
+            <a href="https://www.onlinegdb.com" target="_blank">OnlineGDB</a>
+            <span>لتجربة الأكواد البرمجية مباشرة</span>
+        </div>
+    </div>
+
+    <!-- قسم روابط الجامعة -->
+    <h2 class="section-title">🔗 روابط مهمة</h2>
+    <div class="tools-grid">
+        <div class="tool-card">
+            <a href="https://elearning.lagh-univ.dz" target="_blank">منصة Moodle</a>
+            <span>التعليم عن بعد - جامعة الأغواط</span>
+        </div>
+        <div class="tool-card">
+            <a href="https://progres.mesrs.dz/webfve" target="_blank">بوابة الطالب Progress</a>
+            <span>كشوف النقاط والمعلومات الجامعية</span>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    تم التصميم لطلبة السنة الأولى إعلام آلي وذكاء اصطناعي — جامعة عمار ثليجي بالأغواط
+</footer>
+
+</body>
+</html>
