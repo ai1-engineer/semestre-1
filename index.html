@@ -32,7 +32,7 @@
             color: #e0f2fe;
         }
         .container {
-            max-width: 1100px;
+            max-width: 1150px;
             margin: 30px auto;
             padding: 0 20px;
         }
@@ -40,12 +40,12 @@
             color: #38bdf8;
             border-right: 4px solid #38bdf8;
             padding-right: 12px;
-            margin: 30px 0 20px;
+            margin: 35px 0 20px;
             font-size: 22px;
         }
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
         }
         .card {
@@ -54,6 +54,8 @@
             border-radius: 12px;
             padding: 20px;
             transition: transform 0.2s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
         }
         .card:hover {
             transform: translateY(-5px);
@@ -61,18 +63,26 @@
         }
         .card h3 {
             color: #f8fafc;
-            margin-bottom: 5px;
-            font-size: 18px;
+            margin-bottom: 4px;
+            font-size: 19px;
         }
         .card p.subtitle {
             color: #94a3b8;
             font-size: 13px;
             margin-bottom: 15px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+        }
+        .category-label {
+            font-size: 12px;
+            color: #94a3b8;
+            margin: 10px 0 5px;
+            font-weight: bold;
         }
         .links {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 7px;
         }
         .links a {
             text-decoration: none;
@@ -80,14 +90,23 @@
             color: #38bdf8;
             padding: 8px 12px;
             border-radius: 6px;
-            font-size: 14px;
+            font-size: 13.5px;
             border: 1px solid #334155;
-            transition: background 0.2s;
-            text-align: center;
+            transition: all 0.2s;
+            text-align: right;
         }
         .links a:hover {
             background-color: #0284c7;
             color: #ffffff;
+            border-color: #38bdf8;
+        }
+        .book-note {
+            background-color: rgba(15, 23, 42, 0.6);
+            color: #cbd5e1;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            border-right: 3px solid #f59e0b;
         }
         .tools-grid {
             display: grid;
@@ -100,6 +119,10 @@
             border-radius: 10px;
             border: 1px solid #334155;
             text-align: center;
+            transition: border-color 0.2s;
+        }
+        .tool-card:hover {
+            border-color: #38bdf8;
         }
         .tool-card a {
             color: #38bdf8;
@@ -128,87 +151,137 @@
 
 <header>
     <h1>منصة السنة الأولى إعلام آلي وذكاء اصطناعي</h1>
-    <p>كل ما تحتاجه من دروس، سلاسل تمارين، مصادر جامعية، وأدوات ذكاء اصطناعي</p>
+    <p>مكتبة شاملة تضم أفضل المواقع، قنوات اليوتيوب، الكتب، وأدوات الذكاء الاصطناعي</p>
 </header>
 
 <div class="container">
 
     <!-- قسم المواد -->
-    <h2 class="section-title">📚 مواد السداسي الأول (S1)</h2>
+    <h2 class="section-title">📚 مواد السداسي الأول ومصادرها</h2>
     <div class="grid">
 
+        <!-- خوارزميات -->
         <div class="card">
             <h3>خوارزميات</h3>
             <p class="subtitle">Algorithmique & Structure de données</p>
+            <div class="category-label">🌐 مواقع وتطبيق</div>
             <div class="links">
-                <a href="https://openclassrooms.com/fr/courses/7527306-decouvrez-le-fonctionnement-des-algorithmes" target="_blank">📄 دروس الخوارزميات (OpenClassrooms)</a>
-                <a href="https://www.youtube.com/results?search_query=algorithmique+1ere+annee+mi+algerie" target="_blank">🎥 شروحات فيديو (البرنامج الجزائري)</a>
-                <a href="https://www.onlinegdb.com" target="_blank">💻 تجربة أكواد C مباشرة</a>
+                <a href="https://openclassrooms.com/fr/courses/7527306-decouvrez-le-fonctionnement-des-algorithmes" target="_blank">📄 OpenClassrooms (الخوارزميات)</a>
+                <a href="https://www.onlinegdb.com" target="_blank">💻 OnlineGDB (تجربة أكواد C)</a>
             </div>
+            <div class="category-label">🎥 قنوات يوتيوب</div>
+            <div class="links">
+                <a href="https://www.youtube.com/results?search_query=Hassan+El+Bahi+algorithmique" target="_blank">▶️ Hassan El Bahi (بالعربية)</a>
+                <a href="https://www.youtube.com/results?search_query=CS50+Harvard" target="_blank">▶️ CS50 Harvard</a>
+            </div>
+            <div class="category-label">📖 كتب مقترحة</div>
+            <div class="book-note">Introduction to Algorithms (CLRS)</div>
         </div>
 
+        <!-- جبر -->
         <div class="card">
             <h3>جبر</h3>
             <p class="subtitle">Algèbre 1</p>
+            <div class="category-label">🌐 مواقع وتمارين محلولة</div>
             <div class="links">
-                <a href="https://exo7.emath.fr/un.html" target="_blank">📄 دروس وتمارين محلولة (Exo7)</a>
-                <a href="https://www.bibmath.net/ressources/index.php?action=affiche&quoi=bde/algebre" target="_blank">📝 سلاسل TD مع الحل (Bibmath)</a>
-                <a href="https://www.youtube.com/results?search_query=algebre+1+mi+algerie+cours+td" target="_blank">🎥 شروحات وامتحانات (يوتيوب)</a>
+                <a href="https://exo7.emath.fr/un.html" target="_blank">📄 Exo7 (دروس وتمارين PDF)</a>
+                <a href="https://www.bibmath.net/ressources/index.php?action=affiche&quoi=bde/algebre" target="_blank">📝 Bibmath (سلاسل TD محلولة)</a>
+            </div>
+            <div class="category-label">🎥 قنوات يوتيوب</div>
+            <div class="links">
+                <a href="https://www.youtube.com/@3blue1brown" target="_blank">▶️ 3Blue1Brown (فهم بصري)</a>
+                <a href="https://www.youtube.com/@Exo7Math" target="_blank">▶️ Exo7Math (مطابق للبرنامج)</a>
             </div>
         </div>
 
+        <!-- تحليل رياضي -->
         <div class="card">
             <h3>تحليل رياضي</h3>
             <p class="subtitle">Analyse 1</p>
+            <div class="category-label">🌐 مواقع وتمارين محلولة</div>
             <div class="links">
-                <a href="https://exo7.emath.fr/un.html" target="_blank">📄 دروس وتمارين محلولة (Exo7)</a>
-                <a href="https://www.bibmath.net/ressources/index.php?action=affiche&quoi=bde/analyse" target="_blank">📝 سلاسل TD مع الحل (Bibmath)</a>
-                <a href="https://www.youtube.com/results?search_query=analyse+1+mi+algerie+cours+td" target="_blank">🎥 شروحات وامتحانات (يوتيوب)</a>
+                <a href="https://exo7.emath.fr/un.html" target="_blank">📄 Exo7 (دروس وتمارين PDF)</a>
+                <a href="https://www.bibmath.net/ressources/index.php?action=affiche&quoi=bde/analyse" target="_blank">📝 Bibmath (سلاسل TD محلولة)</a>
+            </div>
+            <div class="category-label">🎥 قنوات يوتيوب</div>
+            <div class="links">
+                <a href="https://www.youtube.com/@Exo7Math" target="_blank">▶️ Exo7Math (دروس وتمارين)</a>
+                <a href="https://www.youtube.com/results?search_query=analyse+1+mi+algerie" target="_blank">▶️ شروحات البرنامج الجزائري</a>
             </div>
         </div>
 
+        <!-- بنية الآلة -->
         <div class="card">
             <h3>بنية الآلة</h3>
             <p class="subtitle">Structure Machine 1</p>
+            <div class="category-label">🌐 مواقع</div>
             <div class="links">
-                <a href="https://www.youtube.com/results?search_query=structure+machine+1+mi+algerie" target="_blank">🎥 دروس وشروحات (البرنامج الجزائري)</a>
-                <a href="https://www.youtube.com/results?search_query=algebre+de+boole+exercices+corriges" target="_blank">📝 تمارين محلولة (جبر بول والأنظمة)</a>
+                <a href="https://www.allaboutcircuits.com/textbook/digital/" target="_blank">📄 All About Circuits (المنطق الرقمي)</a>
+            </div>
+            <div class="category-label">🎥 قنوات يوتيوب</div>
+            <div class="links">
+                <a href="https://www.youtube.com/results?search_query=Neso+Academy+Digital+Electronics" target="_blank">▶️ Neso Academy (Digital Logic)</a>
+                <a href="https://www.youtube.com/results?search_query=structure+machine+1+mi+algerie" target="_blank">▶️ Structure Machine 1 (بالعربية)</a>
             </div>
         </div>
 
+        <!-- إحصاء -->
         <div class="card">
             <h3>إحصاء</h3>
             <p class="subtitle">Statistiques / Probabilités</p>
+            <div class="category-label">🌐 مواقع</div>
             <div class="links">
-                <a href="https://www.khanacademy.org/math/statistics-probability" target="_blank">📄 دروس تفاعلية (Khan Academy)</a>
-                <a href="https://www.youtube.com/results?search_query=probabilite+et+statistique+1ere+annee+mi+algerie" target="_blank">🎥 شروحات وتمارين (يوتيوب)</a>
+                <a href="https://www.khanacademy.org/math/statistics-probability" target="_blank">📄 Khan Academy (الإحصاء والاحتمالات)</a>
+            </div>
+            <div class="category-label">🎥 قنوات يوتيوب</div>
+            <div class="links">
+                <a href="https://www.youtube.com/@statquest" target="_blank">▶️ StatQuest with Josh Starmer</a>
+                <a href="https://www.youtube.com/results?search_query=probabilite+statistique+1ere+annee+mi" target="_blank">▶️ شروحات L1 MI</a>
             </div>
         </div>
 
+        <!-- مقدمة في أنظمة التشغيل -->
         <div class="card">
             <h3>مقدمة في أنظمة التشغيل</h3>
             <p class="subtitle">Introduction to OS</p>
+            <div class="category-label">🌐 مواقع</div>
             <div class="links">
-                <a href="https://openclassrooms.com/fr/courses/7170491-initiez-vous-a-linux" target="_blank">📄 مدخل إلى Linux (OpenClassrooms)</a>
-                <a href="https://www.youtube.com/results?search_query=introduction+to+operating+system+1ere+annee+informatique" target="_blank">🎥 شروحات فيديو (يوتيوب)</a>
+                <a href="https://openclassrooms.com/fr/courses/7170491-initiez-vous-a-linux" target="_blank">📄 OpenClassrooms (أساسيات Linux)</a>
             </div>
+            <div class="category-label">🎥 قنوات يوتيوب</div>
+            <div class="links">
+                <a href="https://www.youtube.com/results?search_query=Neso+Academy+Operating+Systems" target="_blank">▶️ Neso Academy (Operating Systems)</a>
+                <a href="https://www.youtube.com/@NetworkChuck" target="_blank">▶️ NetworkChuck (تطبيقات Linux)</a>
+            </div>
+            <div class="category-label">📖 كتب مقترحة</div>
+            <div class="book-note">Operating System Concepts (Silberschatz)</div>
         </div>
 
+        <!-- التفكير البشري والذكاء الاصطناعي -->
         <div class="card">
             <h3>التفكير البشري والذكاء الاصطناعي</h3>
             <p class="subtitle">Human & AI Reasoning</p>
+            <div class="category-label">🌐 دورات ومواقع</div>
             <div class="links">
-                <a href="https://elementsofai.com" target="_blank">📄 دورة أساسيات الذكاء الاصطناعي</a>
-                <a href="https://www.youtube.com/results?search_query=human+and+ai+reasoning+course" target="_blank">🎥 محاضرات ومراجع (يوتيوب)</a>
+                <a href="https://elementsofai.com" target="_blank">📄 Elements of AI (دورة مجانية)</a>
+            </div>
+            <div class="category-label">🎥 قنوات يوتيوب</div>
+            <div class="links">
+                <a href="https://www.youtube.com/@TwoMinutePapers" target="_blank">▶️ Two Minute Papers</a>
+                <a href="https://www.youtube.com/@Deeplearningai" target="_blank">▶️ DeepLearning.AI</a>
             </div>
         </div>
 
+        <!-- تاريخ الجزائر -->
         <div class="card">
             <h3>تاريخ الجزائر</h3>
             <p class="subtitle">Histoire de l'Algérie</p>
+            <div class="category-label">🎥 محاضرات ويوتيوب</div>
             <div class="links">
-                <a href="https://www.youtube.com/results?search_query=تاريخ+الجزائر+السنة+الاولى+جامعي" target="_blank">🎥 دروس وملخصات (يوتيوب)</a>
+                <a href="https://www.youtube.com/results?search_query=تاريخ+الجزائر+السنة+الاولى+جامعي" target="_blank">▶️ محاضرات وملخصات (يوتيوب)</a>
             </div>
+            <div class="category-label">📖 ملاحظة</div>
+            <div class="book-note">يمكنك إضافة روابط ملفات PDF الخاصة بالأساتذة هنا لاحقاً.</div>
         </div>
 
     </div>
@@ -241,4 +314,4 @@
 </footer>
 
 </body>
-</html></html>
+</html>
