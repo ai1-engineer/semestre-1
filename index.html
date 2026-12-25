@@ -158,6 +158,158 @@
             color: #94a3b8;
             font-size: 13px;
         }
+
+        /* ===== Flashcards Section (Dark Theme Matched) ===== */
+        .fc-section {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 24px 18px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .fc-subtitle {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 16px;
+        }
+        .fc-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 14px 0 20px;
+        }
+        .fc-btn {
+            padding: 7px 14px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #cbd5e1;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .fc-btn.active,
+        .fc-btn:hover {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #38bdf8;
+        }
+        .fc-scene {
+            perspective: 1000px;
+            margin: 18px auto;
+            width: 100%;
+            max-width: 680px;
+            height: 230px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .fc-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .fc-card.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        .fc-front {
+            background: linear-gradient(135deg, #0284c7, #1e3a8a);
+            border: 1px solid #38bdf8;
+            color: #ffffff;
+        }
+        .fc-back {
+            background: #0f172a;
+            color: #e2e8f0;
+            border: 2px solid #4ade80;
+            transform: rotateY(180deg);
+        }
+        .fc-tag {
+            font-size: 12px;
+            margin-bottom: 12px;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+        }
+        .fc-back .fc-tag {
+            background: rgba(22, 163, 74, 0.2);
+            color: #86efac;
+        }
+        .fc-text {
+            font-size: 17px;
+            line-height: 1.65;
+            font-weight: 600;
+        }
+        .fc-hint {
+            font-size: 12px;
+            margin-top: 14px;
+            opacity: 0.8;
+        }
+        .fc-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+        .fc-nav-btn {
+            padding: 9px 18px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #e2e8f0;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .fc-nav-btn:hover {
+            background: #334155;
+        }
+        .fc-known-btn {
+            background: #15803d;
+            border-color: #4ade80;
+            color: #ffffff;
+        }
+        .fc-known-btn:hover {
+            background: #16a34a;
+        }
+        .fc-progress {
+            margin-top: 14px;
+            font-size: 13.5px;
+            color: #94a3b8;
+        }
+        .fc-reset {
+            margin-top: 8px;
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+            font-family: inherit;
+        }
+        .fc-reset:hover {
+            color: #f87171;
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -457,6 +609,47 @@
 
     </div>
 
+    <!-- قسم بطاقات المراجعة التفاعلية -->
+    <h2 class="section-title">🧠 بطاقات المراجعة التفاعلية (Flashcards)</h2>
+    <section class="fc-section" id="flashcards">
+        <p class="fc-subtitle">اختر المادة، ثم اضغط على البطاقة لقلبها واكتشاف الإجابة</p>
+
+        <div class="fc-filters">
+            <button class="fc-btn active" onclick="filterCards('all', this)">الكل</button>
+            <button class="fc-btn" onclick="filterCards('algo', this)">خوارزميات</button>
+            <button class="fc-btn" onclick="filterCards('algebre', this)">جبر 1</button>
+            <button class="fc-btn" onclick="filterCards('analyse', this)">تحليل 1</button>
+            <button class="fc-btn" onclick="filterCards('sm', this)">بنية الآلة</button>
+            <button class="fc-btn" onclick="filterCards('stat', this)">إحصاء</button>
+            <button class="fc-btn" onclick="filterCards('os', this)">أنظمة التشغيل</button>
+            <button class="fc-btn" onclick="filterCards('ai', this)">الذكاء الاصطناعي</button>
+            <button class="fc-btn" onclick="filterCards('hist', this)">تاريخ الجزائر</button>
+        </div>
+
+        <div class="fc-scene" onclick="flipCard()">
+            <div class="fc-card" id="fcCard">
+                <div class="fc-face fc-front">
+                    <span class="fc-tag" id="fcTagFront">مادة</span>
+                    <div class="fc-text" id="fcQuestion">جارٍ التحميل...</div>
+                    <span class="fc-hint">اضغط لعرض الإجابة ↻</span>
+                </div>
+                <div class="fc-face fc-back">
+                    <span class="fc-tag" id="fcTagBack">الإجابة</span>
+                    <div class="fc-text" id="fcAnswer"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fc-controls">
+            <button class="fc-nav-btn" onclick="prevCard()">السابق</button>
+            <button class="fc-nav-btn fc-known-btn" onclick="markKnown()">✓ فهمتها</button>
+            <button class="fc-nav-btn" onclick="nextCard()">التالي</button>
+        </div>
+
+        <div class="fc-progress" id="fcProgress"></div>
+        <button class="fc-reset" onclick="resetProgress()">إعادة تعيين التقدم</button>
+    </section>
+
     <!-- قسم أدوات الذكاء الاصطناعي -->
     <h2 class="section-title">🤖 أدوات ذكاء اصطناعي تساعدك في الدراسة</h2>
     <div class="tools-grid">
@@ -483,6 +676,165 @@
 <footer>
     منصة السنة الأولى إعلام آلي وذكاء اصطناعي
 </footer>
+
+<script>
+    const flashcardsData = [
+        // 1. Algorithms & Data Structures 1 (10 cards)
+        { category: 'algo', tag: 'Algorithmique 1', q: 'What is the difference between a while loop and a do...while loop?', a: 'A while loop checks the condition before executing (may run 0 times), whereas do...while executes at least once before checking the condition.' },
+        { category: 'algo', tag: 'Algorithmique 1', q: 'What is the worst-case time complexity of Linear Search?', a: 'O(n), because the algorithm may have to check every element in the array.' },
+        { category: 'algo', tag: 'Algorithmique 1', q: 'In C, what format specifier and operator are used with scanf to read an int?', a: '%d along with the address-of operator & before the variable name (e.g., scanf("%d", &x);).' },
+        { category: 'algo', tag: 'Algorithmique 1', q: 'What is the time complexity of Binary Search?', a: 'O(log n), and it requires the array to be sorted beforehand.' },
+        { category: 'algo', tag: 'Algorithmique 1', q: 'What is the difference between a procedure and a function?', a: 'A function returns a value, while a procedure executes a block of instructions without returning a value.' },
+        { category: 'algo', tag: 'Algorithmique 1', q: 'What is the difference between pass by value and pass by reference?', a: 'Pass by value sends a copy (original variable stays unchanged); pass by reference sends the memory address (changes affect the original).' },
+        { category: 'algo', tag: 'Algorithmique 1', q: 'What is the purpose of a struct (record) in programming?', a: 'It groups multiple variables of different data types (int, float, char, etc.) under a single name.' },
+        { category: 'algo', tag: 'Algorithmique 1', q: 'What is the worst-case time complexity of Bubble Sort?', a: 'O(n²).' },
+        { category: 'algo', tag: 'Algorithmique 1', q: 'What is the first index of an array in C?', a: 'Index 0, and the last index is (n - 1), where n is the length of the array.' },
+        { category: 'algo', tag: 'Algorithmique 1', q: 'What is a recursive function?', a: 'A function that calls itself, and it must include a base case (stopping condition) to prevent infinite recursion.' },
+
+        // 2. Algebra 1 (10 cards)
+        { category: 'algebre', tag: 'Algèbre 1', q: 'When is a binary relation an equivalence relation?', a: 'When it is reflexive, symmetric, and transitive.' },
+        { category: 'algebre', tag: 'Algèbre 1', q: 'When is a binary relation an order relation?', a: 'When it is reflexive, antisymmetric, and transitive.' },
+        { category: 'algebre', tag: 'Algèbre 1', q: 'When is a function f : E → F injective (one-to-one)?', a: 'If for all x, y in E, f(x) = f(y) implies x = y.' },
+        { category: 'algebre', tag: 'Algèbre 1', q: 'When is a function f : E → F surjective (onto)?', a: 'If for every y in F, there exists at least one x in E such that f(x) = y.' },
+        { category: 'algebre', tag: 'Algèbre 1', q: 'What is a bijective function?', a: 'A function that is both injective and surjective; it always has an inverse function f⁻¹.' },
+        { category: 'algebre', tag: 'Algèbre 1', q: 'What are the axioms required for (G, *) to be a group?', a: '1) Associative binary operation, 2) Existence of an identity element, 3) Existence of an inverse for every element.' },
+        { category: 'algebre', tag: 'Algèbre 1', q: 'What is the identity element for matrix multiplication?', a: 'The identity matrix I, which has 1s on the main diagonal and 0s elsewhere.' },
+        { category: 'algebre', tag: 'Algèbre 1', q: 'When is a square matrix A invertible?', a: 'When its determinant is non-zero: det(A) ≠ 0.' },
+        { category: 'algebre', tag: 'Algèbre 1', q: 'By De Morgan\'s Laws in logic, what is the negation of (P ∧ Q)?', a: 'It is (¬P ∨ ¬Q). Likewise, ¬(P ∨ Q) is (¬P ∧ ¬Q).' },
+        { category: 'algebre', tag: 'Algèbre 1', q: 'What are the two steps of Proof by Mathematical Induction?', a: '1) Base case: prove the statement for n₀. 2) Inductive step: assume it holds for n, then prove it holds for (n + 1).' },
+
+        // 3. Analysis 1 (10 cards)
+        { category: 'analyse', tag: 'Analyse 1', q: 'What does the Intermediate Value Theorem (IVT / TVI) state?', a: 'If f is continuous on [a, b] and k is between f(a) and f(b), there exists at least one c in [a, b] such that f(c) = k.' },
+        { category: 'analyse', tag: 'Analyse 1', q: 'When is a numerical sequence convergent?', a: 'When its limit as n → +∞ is a finite real number (lim u_n = L ∈ ℝ).' },
+        { category: 'analyse', tag: 'Analyse 1', q: 'What is the derivative of ln(x)?', a: '1/x (for x > 0).' },
+        { category: 'analyse', tag: 'Analyse 1', q: 'What does Rolle\'s Theorem state?', a: 'If f is continuous on [a, b], differentiable on (a, b), and f(a) = f(b), then there exists c in (a, b) such that f\'(c) = 0.' },
+        { category: 'analyse', tag: 'Analyse 1', q: 'What does the Mean Value Theorem (MVT / TAF) state?', a: 'If f is continuous on [a, b] and differentiable on (a, b), there exists c in (a, b) such that f(b) - f(a) = f\'(c)(b - a).' },
+        { category: 'analyse', tag: 'Analyse 1', q: 'When do we use L\'Hôpital\'s Rule?', a: 'To evaluate indeterminate forms 0/0 or ∞/∞ by taking the limit of the ratio of derivatives: lim f\'(x)/g\'(x).' },
+        { category: 'analyse', tag: 'Analyse 1', q: 'When is a monotonic sequence guaranteed to converge?', a: 'If it is increasing and bounded above, or decreasing and bounded below.' },
+        { category: 'analyse', tag: 'Analyse 1', q: 'What is the difference between an upper bound and the supremum (sup)?', a: 'An upper bound is any number greater than or equal to all elements; the supremum is the least upper bound.' },
+        { category: 'analyse', tag: 'Analyse 1', q: 'What is the limit of sin(x)/x as x approaches 0?', a: 'It equals 1.' },
+        { category: 'analyse', tag: 'Analyse 1', q: 'If a function is differentiable at x₀, is it always continuous at x₀?', a: 'Yes, always. However, the converse is false (e.g., |x| is continuous at 0 but not differentiable there).' },
+
+        // 4. Computer Architecture / Structure Machine 1 (10 cards)
+        { category: 'sm', tag: 'Structure Machine 1', q: 'What is the main difference between RAM and ROM?', a: 'RAM is volatile memory used for reading and writing, while ROM is non-volatile (permanent) read-only memory.' },
+        { category: 'sm', tag: 'Structure Machine 1', q: 'Which logic gate outputs 1 only when all inputs are 1?', a: 'The AND gate.' },
+        { category: 'sm', tag: 'Structure Machine 1', q: 'What is the binary number (1010)₂ in decimal?', a: '10 in decimal (8 + 2).' },
+        { category: 'sm', tag: 'Structure Machine 1', q: 'How do you find the Two\'s Complement of a binary number?', a: 'Invert all the bits (One\'s Complement), then add 1 to the result.' },
+        { category: 'sm', tag: 'Structure Machine 1', q: 'What is the purpose of a Karnaugh Map (K-map)?', a: 'To simplify Boolean logic expressions using the minimum number of logic gates.' },
+        { category: 'sm', tag: 'Structure Machine 1', q: 'What are the universal logic gates?', a: 'NAND and NOR, because any Boolean function can be implemented using only one of these gate types.' },
+        { category: 'sm', tag: 'Structure Machine 1', q: 'How many bits are in 1 Byte (Octet)?', a: '8 bits.' },
+        { category: 'sm', tag: 'Structure Machine 1', q: 'How does the XOR gate behave?', a: 'It outputs 1 when the inputs are different (0,1 or 1,0), and 0 when they are the same.' },
+        { category: 'sm', tag: 'Structure Machine 1', q: 'What are the main components of a CPU in the Von Neumann architecture?', a: 'Arithmetic Logic Unit (ALU), Control Unit (CU), and Registers.' },
+        { category: 'sm', tag: 'Structure Machine 1', q: 'What is the hexadecimal digit (F)₁₆ in decimal and binary?', a: '15 in decimal, and (1111)₂ in binary.' },
+
+        // 5. Statistics & Probability 1 (10 cards)
+        { category: 'stat', tag: 'Statistiques 1', q: 'What is the difference between the Mean and the Median?', a: 'The mean is the sum of all values divided by the count; the median is the middle value that splits ordered data into two equal halves.' },
+        { category: 'stat', tag: 'Statistiques 1', q: 'What does Standard Deviation measure?', a: 'It measures how spread out data values are from the mean. It is the square root of the variance.' },
+        { category: 'stat', tag: 'Statistiques 1', q: 'If events A and B are independent, what is P(A ∩ B)?', a: 'P(A) × P(B).' },
+        { category: 'stat', tag: 'Statistiques 1', q: 'What is the formula for conditional probability P(A|B)?', a: 'P(A|B) = P(A ∩ B) / P(B), provided P(B) > 0.' },
+        { category: 'stat', tag: 'Statistiques 1', q: 'What is the Mode of a dataset?', a: 'The value or class that occurs most frequently in the data.' },
+        { category: 'stat', tag: 'Statistiques 1', q: 'What is the Addition Rule for probability P(A ∪ B)?', a: 'P(A ∪ B) = P(A) + P(B) - P(A ∩ B).' },
+        { category: 'stat', tag: 'Statistiques 1', q: 'What is the difference between a Permutation (Arrangement) and a Combination?', a: 'In a permutation, order matters; in a combination, order does not matter.' },
+        { category: 'stat', tag: 'Statistiques 1', q: 'What is the Expected Value E(X) of a discrete random variable?', a: 'The sum of each value multiplied by its probability: E(X) = ∑ xᵢ · P(X = xᵢ).' },
+        { category: 'stat', tag: 'Statistiques 1', q: 'What is the Range of a dataset?', a: 'The difference between the maximum and minimum values: Max - Min.' },
+        { category: 'stat', tag: 'Statistiques 1', q: 'When are two events A and B mutually exclusive (incompatible)?', a: 'When they cannot occur at the same time, meaning P(A ∩ B) = 0.' },
+
+        // 6. Introduction to Operating Systems (10 cards)
+        { category: 'os', tag: 'Operating Systems', q: 'Which Linux command lists the contents of the current directory?', a: 'ls (or ls -la to show hidden files and detailed permissions).' },
+        { category: 'os', tag: 'Operating Systems', q: 'What is the primary role of the OS Kernel?', a: 'It acts as the bridge between hardware and software, managing memory, the CPU, and files.' },
+        { category: 'os', tag: 'Operating Systems', q: 'Which Linux command displays your current working directory path?', a: 'pwd (Print Working Directory).' },
+        { category: 'os', tag: 'Operating Systems', q: 'Which commands create a directory and delete a file in Linux?', a: 'mkdir creates a directory, and rm deletes a file (rm -r for a directory).' },
+        { category: 'os', tag: 'Operating Systems', q: 'What does the chmod command do in Linux?', a: 'It changes file and directory permissions (read r=4, write w=2, execute x=1).' },
+        { category: 'os', tag: 'Operating Systems', q: 'What is the difference between a program and a process?', a: 'A program is a passive file stored on disk; a process is a program currently executing in RAM.' },
+        { category: 'os', tag: 'Operating Systems', q: 'Which Linux commands copy and move/rename files?', a: 'cp copies files, and mv moves or renames them.' },
+        { category: 'os', tag: 'Operating Systems', q: 'What is the role of the Shell in Linux?', a: 'It is the command interpreter (like Bash) that reads user commands and passes them to the kernel.' },
+        { category: 'os', tag: 'Operating Systems', q: 'What symbols represent the root directory and the user\'s home directory in Linux?', a: 'Root is ( / ) and Home is ( ~ ).' },
+        { category: 'os', tag: 'Operating Systems', q: 'What does the cat command do in Linux?', a: 'It displays the contents of a text file directly in the terminal.' },
+
+        // 7. Human & AI Reasoning (10 cards)
+        { category: 'ai', tag: 'Human & AI Reasoning', q: 'What is an AI Hallucination?', a: 'When an AI model generates false or fabricated information with high confidence as if it were fact.' },
+        { category: 'ai', tag: 'Human & AI Reasoning', q: 'What is the difference between Supervised and Unsupervised Learning?', a: 'Supervised learning uses labeled data with known answers; unsupervised learning finds patterns in unlabeled data.' },
+        { category: 'ai', tag: 'Human & AI Reasoning', q: 'What is the Turing Test?', a: 'A test measuring a machine\'s ability to exhibit intelligent behavior indistinguishable from a human\'s.' },
+        { category: 'ai', tag: 'Human & AI Reasoning', q: 'What is the difference between deductive and inductive reasoning?', a: 'Deductive goes from general rules to a guaranteed specific conclusion; inductive goes from specific examples to a general rule.' },
+        { category: 'ai', tag: 'Human & AI Reasoning', q: 'What are the two core components of an Intelligent Agent?', a: 'Sensors (to perceive the environment) and Actuators (to take actions in the environment).' },
+        { category: 'ai', tag: 'Human & AI Reasoning', q: 'What is Reinforcement Learning?', a: 'A learning paradigm where an agent learns through trial and error, receiving rewards for good actions and penalties for bad ones.' },
+        { category: 'ai', tag: 'Human & AI Reasoning', q: 'What is the A* (A-Star) search algorithm?', a: 'An informed search algorithm combining the actual path cost g(n) and a heuristic estimate to the goal h(n).' },
+        { category: 'ai', tag: 'Human & AI Reasoning', q: 'What is Prompt Engineering?', a: 'The practice of crafting clear instructions for Large Language Models (LLMs) to get the most accurate and useful outputs.' },
+        { category: 'ai', tag: 'Human & AI Reasoning', q: 'What is Algorithmic Bias?', a: 'When an AI system produces unfair or skewed outcomes due to incomplete or biased training data.' },
+        { category: 'ai', tag: 'Human & AI Reasoning', q: 'What is the difference between Narrow AI and AGI (Artificial General Intelligence)?', a: 'Narrow AI specializes in one specific task (e.g., chess or translation); AGI matches human ability to learn any intellectual task.' },
+
+        // 8. History of Algeria (10 cards)
+        { category: 'hist', tag: 'History of Algeria', q: 'When did the Algerian War of Independence begin?', a: 'November 1, 1954.' },
+        { category: 'hist', tag: 'History of Algeria', q: 'What was the main outcome of the Soummam Congress (August 20, 1956)?', a: 'Organizing the revolution politically and militarily, dividing Algeria into 6 historic wilayas, and prioritizing political over military leadership.' },
+        { category: 'hist', tag: 'History of Algeria', q: 'When were the Évian Accords signed and when was independence officially declared?', a: 'Signed on March 18, 1962; independence officially declared on July 5, 1962.' },
+        { category: 'hist', tag: 'History of Algeria', q: 'When did the French occupation of Algeria begin?', a: 'July 5, 1830 (the fall of Algiers).' },
+        { category: 'hist', tag: 'History of Algeria', q: 'Who led the popular resistance in western Algeria (1832–1847)?', a: 'Emir Abdelkader, founder of the modern Algerian state.' },
+        { category: 'hist', tag: 'History of Algeria', q: 'Why were the May 8, 1945 massacres a turning point?', a: 'They convinced nationalists that freedom could not be achieved solely through peaceful politics, paving the way for armed struggle.' },
+        { category: 'hist', tag: 'History of Algeria', q: 'What was the role of the Special Organization (OS) founded in 1947?', a: 'The secret paramilitary wing responsible for preparing the armed revolution.' },
+        { category: 'hist', tag: 'History of Algeria', q: 'What were the North Constantine offensives (August 20, 1955)?', a: 'Attacks led by Zighoud Youcef to lift the siege on the Aurès and internationalize the Algerian cause.' },
+        { category: 'hist', tag: 'History of Algeria', q: 'When was the Provisional Government of the Algerian Republic (GPRA) established and who was its first president?', a: 'Established on September 19, 1958 in Cairo, first headed by Ferhat Abbas.' },
+        { category: 'hist', tag: 'History of Algeria', q: 'What were the December 11, 1960 demonstrations?', a: 'Massive peaceful protests demonstrating to the world and the UN the Algerian people\'s unified support for the FLN.' }
+    ];
+
+    let filteredCards = [...flashcardsData];
+    let currentIndex = 0;
+    let knownSet = new Set(JSON.parse(localStorage.getItem('s1_known_cards') || '[]'));
+
+    function renderCard() {
+        const card = document.getElementById('fcCard');
+        card.classList.remove('is-flipped');
+
+        const item = filteredCards[currentIndex];
+        document.getElementById('fcTagFront').textContent = item.tag;
+        document.getElementById('fcTagBack').textContent = 'الإجابة • ' + item.tag;
+        document.getElementById('fcQuestion').textContent = item.q;
+        document.getElementById('fcAnswer').textContent = item.a;
+
+        const isKnown = knownSet.has(item.q);
+        document.getElementById('fcProgress').textContent =
+            `بطاقة ${currentIndex + 1} من ${filteredCards.length} | فهمت: ${knownSet.size} من ${flashcardsData.length}` +
+            (isKnown ? ' ✓' : '');
+    }
+
+    function flipCard() {
+        document.getElementById('fcCard').classList.toggle('is-flipped');
+    }
+
+    function nextCard() {
+        currentIndex = (currentIndex + 1) % filteredCards.length;
+        renderCard();
+    }
+
+    function prevCard() {
+        currentIndex = (currentIndex - 1 + filteredCards.length) % filteredCards.length;
+        renderCard();
+    }
+
+    function markKnown() {
+        const q = filteredCards[currentIndex].q;
+        knownSet.add(q);
+        localStorage.setItem('s1_known_cards', JSON.stringify([...knownSet]));
+        nextCard();
+    }
+
+    function resetProgress() {
+        knownSet.clear();
+        localStorage.removeItem('s1_known_cards');
+        renderCard();
+    }
+
+    function filterCards(cat, btn) {
+        document.querySelectorAll('.fc-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filteredCards = cat === 'all'
+            ? [...flashcardsData]
+            : flashcardsData.filter(c => c.category === cat);
+        currentIndex = 0;
+        renderCard();
+    }
+
+    renderCard();
+</script>
 
 </body>
 </html>
